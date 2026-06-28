@@ -1,12 +1,23 @@
 #!/usr/bin/env bash
 set -eox pipefail
 
-echo "[EAS Hook] Applying patch-package patches..."
-npx patch-package
-echo "[EAS Hook] patch-package done."
+# Gradle init script로 Naver Maven 저장소를 전역 추가.
+# init.d 스크립트는 모든 build.gradle 실행 전에 처리되므로
+# 서브프로젝트의 repositories {} 선언과 무관하게 항상 적용됨.
 
-# 패치 결과 확인
-echo "[EAS Hook] Checking naver map build.gradle..."
-grep -n "naver.jfrog.io" node_modules/@mj-studio/react-native-naver-map/android/build.gradle \
-  && echo "[EAS Hook] ✅ Naver Maven URL found in build.gradle" \
-  || echo "[EAS Hook] ❌ Naver Maven URL NOT found — patch may have failed"
+GRADLE_INIT_DIR="${HOME}/.gradle/init.d"
+mkdir -p "$GRADLE_INIT_DIR"
+
+cat > "$GRADLE_INIT_DIR/naver-maven.gradle" << 'GRADLE_EOF'
+gradle.projectsLoaded {
+    rootProject.allprojects {
+        repositories {
+            maven { url 'https://naver.jfrog.io/artifactory/maven/' }
+        }
+    }
+}
+GRADLE_EOF
+
+echo "[EAS Hook] Created Gradle init script:"
+cat "$GRADLE_INIT_DIR/naver-maven.gradle"
+echo "[EAS Hook] Done."
