@@ -1,25 +1,116 @@
 {
   "expo": {
-    "name": "stallkeeper-app",
-    "slug": "stallkeeper-app",
+    "name": "StallKeeper",
+    "slug": "stallkeeper",
     "version": "1.0.0",
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#FFFBF5"
+    },
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": false,
+      "bundleIdentifier": "com.stallkeeper.app",
+      "buildNumber": "1",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "노점상 위치 확인을 위해 현재 위치가 필요합니다.",
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "즐겨찾기한 노점상의 영업 시작 알림을 위해 위치 정보가 필요합니다.",
+        "NSPhotoLibraryUsageDescription": "리뷰 및 제보에 사진을 첨부하기 위해 사진 접근이 필요합니다.",
+        "NSCameraUsageDescription": "리뷰 및 제보 사진 촬영을 위해 카메라 접근이 필요합니다."
+      }
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/android-icon-foreground.png",
-        "backgroundImage": "./assets/android-icon-background.png",
-        "monochromeImage": "./assets/android-icon-monochrome.png"
+        "backgroundImage": "./assets/android-icon-background.png"
       },
-      "predictiveBackGestureEnabled": false
+      "package": "com.stallkeeper.app",
+      "versionCode": 3,
+      "permissions": [
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.READ_MEDIA_IMAGES",
+        "android.permission.CAMERA",
+        "android.permission.RECEIVE_BOOT_COMPLETED",
+        "android.permission.VIBRATE",
+        "android.permission.POST_NOTIFICATIONS",
+        "android.permission.RECORD_AUDIO"
+      ],
+      "googleServicesFile": "./google-services.json",
+      "intentFilters": [
+        {
+          "action": "VIEW",
+          "autoVerify": true,
+          "data": [
+            {
+              "scheme": "https",
+              "host": "stallkeeper.app",
+              "pathPrefix": "/"
+            }
+          ],
+          "category": [
+            "BROWSABLE",
+            "DEFAULT"
+          ]
+        }
+      ]
     },
     "web": {
-      "favicon": "./assets/favicon.png"
-    }
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro"
+    },
+    "scheme": "stallkeeper",
+    "plugins": [
+      "expo-router",
+      "expo-status-bar",
+      "expo-font",
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/notification-icon.png",
+          "color": "#F97316",
+          "sounds": []
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "즐겨찾기한 노점상의 영업 시작 알림을 위해 위치 정보가 필요합니다.",
+          "locationWhenInUsePermission": "노점상 위치 확인을 위해 현재 위치가 필요합니다."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "리뷰 및 제보에 사진을 첨부하기 위해 사진 접근이 필요합니다.",
+          "cameraPermission": "리뷰 및 제보 사진 촬영을 위해 카메라 접근이 필요합니다."
+        }
+      ],
+      "expo-splash-screen",
+      [
+        "@mj-studio/react-native-naver-map",
+        {
+          "android": {
+            "clientId": "o0lh7ov3y9"
+          }
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "49a3355f-4976-4a36-85ae-03040e29cf8b"
+      }
+    },
+    "owner": "eonyong"
   }
 }
