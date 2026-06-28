@@ -1,0 +1,30 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm --version)",
+      "Bash(npx expo *)",
+      "Bash(npx create-expo-app@latest *)",
+      "Bash(cp *)",
+      "Bash(npm install *)",
+      "Bash(curl -s https://bilmyhcstkcwjpvajfsm.supabase.co/rest/v1/profiles?limit=1 -H 'apikey: sb_publishable_1XZNQASgpZUkX0zyAK3zRQ_LrSSEGpw' -H 'Authorization: Bearer sb_publishable_1XZNQASgpZUkX0zyAK3zRQ_LrSSEGpw')",
+      "Bash(npx tsc *)",
+      "Bash(curl -s http://localhost:8081)",
+      "Bash(pkill -f \"expo start\")",
+      "Bash(curl -s \"http://localhost:8081/index.bundle?platform=web&dev=true\")",
+      "Bash(curl *)",
+      "Bash(npx eas *)",
+      "Bash(eas *)",
+      "Bash(node *)",
+      "WebFetch(domain:expo.dev)",
+      "Bash(python3 -c ' *)",
+      "Bash(python3 -c \"import sys,json; d=json.load\\(sys.stdin\\); print\\(list\\(d.keys\\(\\)\\)\\)\")",
+      "Bash(npx patch-package *)",
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(wait)",
+      "Bash(chmod +x /Users/eonyong/VscodeProjects/stallkeeper/.eas/build/eas-build-post-install.sh)",
+      "Bash(chmod +x /Users/eonyong/VscodeProjects/stallkeeper/scripts/eas-build-post-install.sh)",
+      "Bash(npm uninstall *)"
+    ]
+  }
+}
