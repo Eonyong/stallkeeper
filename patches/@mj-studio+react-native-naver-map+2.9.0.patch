@@ -1,0 +1,12 @@
+diff --git a/node_modules/@mj-studio/react-native-naver-map/android/build.gradle b/node_modules/@mj-studio/react-native-naver-map/android/build.gradle
+index aa1faab..95aafcf 100644
+--- a/node_modules/@mj-studio/react-native-naver-map/android/build.gradle
++++ b/node_modules/@mj-studio/react-native-naver-map/android/build.gradle
+@@ -93,6 +93,7 @@ android {
+ repositories {
+   mavenCentral()
+   google()
++  maven { url 'https://naver.jfrog.io/artifactory/maven/' }
+ }
+ 
+ def kotlin_version = getExtOrDefault("kotlinVersion")
