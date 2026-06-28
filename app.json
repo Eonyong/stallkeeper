@@ -9,11 +9,6 @@
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
-    "splash": {
-      "image": "./assets/splash-icon.png",
-      "resizeMode": "contain",
-      "backgroundColor": "#FFFBF5"
-    },
     "ios": {
       "supportsTablet": false,
       "bundleIdentifier": "com.stallkeeper.app",
@@ -31,7 +26,7 @@
         "backgroundImage": "./assets/android-icon-background.png"
       },
       "package": "com.stallkeeper.app",
-      "versionCode": 4,
+      "versionCode": 5,
       "permissions": [
         "android.permission.ACCESS_FINE_LOCATION",
         "android.permission.ACCESS_COARSE_LOCATION",
@@ -92,13 +87,21 @@
           "cameraPermission": "리뷰 및 제보 사진 촬영을 위해 카메라 접근이 필요합니다."
         }
       ],
-      "expo-splash-screen",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "resizeMode": "contain",
+          "backgroundColor": "#FFFBF5"
+        }
+      ],
       [
         "@mj-studio/react-native-naver-map",
         {
           "client_id": "o0lh7ov3y9"
         }
-      ]
+      ],
+      "./plugins/withNaverMapRepo"
     ],
     "experiments": {
       "typedRoutes": true
