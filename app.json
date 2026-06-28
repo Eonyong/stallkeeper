@@ -31,7 +31,7 @@
         "backgroundImage": "./assets/android-icon-background.png"
       },
       "package": "com.stallkeeper.app",
-      "versionCode": 3,
+      "versionCode": 4,
       "permissions": [
         "android.permission.ACCESS_FINE_LOCATION",
         "android.permission.ACCESS_COARSE_LOCATION",
@@ -96,9 +96,7 @@
       [
         "@mj-studio/react-native-naver-map",
         {
-          "android": {
-            "clientId": "o0lh7ov3y9"
-          }
+          "client_id": "o0lh7ov3y9"
         }
       ]
     ],
